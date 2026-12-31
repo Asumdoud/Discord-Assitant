@@ -1,0 +1,12 @@
+{
+  "name": "discord-assistant-user-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "register-commands": "node scripts/register-commands.js"
+  },
+  "dependencies": {
+    "discord-interactions": "^4.4.0"
+  }
+}
