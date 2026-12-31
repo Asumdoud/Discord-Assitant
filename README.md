@@ -13,6 +13,7 @@ connection or Google Cloud service account.
 - `scripts/register-commands.js` registers global User Install commands.
 - `apps-script/` contains the Apps Script source and clasp manifest.
 - `.github/workflows/deploy-apps-script.yml` pushes Apps Script changes from `main`.
+- `.github/workflows/register-discord-commands.yml` registers commands on pushes to `main`.
 
 ## 1. Prepare Apps Script and clasp
 
@@ -83,6 +84,12 @@ Apps Script. Deploy again if you change Worker secrets or configuration.
    DISCORD_TOKEN="your-bot-token" \
    npm run register-commands
    ```
+
+For automatic registration on every push to `main`, add the repository secrets
+`DISCORD_APPLICATION_ID` and `DISCORD_TOKEN` in GitHub Actions settings. Use
+the application ID and bot token for the same Discord application. The
+workflow replaces that application's global commands with the commands in this
+repository.
 
 The registration script sets `integration_types: [1]` and
 `contexts: [0, 1, 2]`. `/certify` accepts a user and one of the nine fixed
