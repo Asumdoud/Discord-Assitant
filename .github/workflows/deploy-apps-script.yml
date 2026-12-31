@@ -9,6 +9,9 @@ on:
       - ".clasp.json"
       - ".github/workflows/deploy-apps-script.yml"
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
