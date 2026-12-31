@@ -25,6 +25,8 @@ connection or Google Cloud service account.
    its bound Apps Script project. Copy the Script ID from **Project Settings**.
 4. Copy `.clasp.json.example` to `.clasp.json` and replace
    `YOUR_APPS_SCRIPT_ID` with that ID. The `rootDir` must remain `apps-script`.
+   Commit `.clasp.json` to the repository so the workflow knows which script to
+   push; it contains the script ID, not your clasp login credentials.
 5. From the repository root, run `clasp push --force` to push the Apps Script
    source for initial setup.
 6. In the Apps Script editor, deploy **New deployment → Web app**. Choose

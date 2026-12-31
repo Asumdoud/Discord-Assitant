@@ -4,9 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
     "register-commands": "node scripts/register-commands.js"
   },
   "dependencies": {
     "discord-interactions": "^4.4.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "overrides": {
+    "ws": "^8.23.4"
   }
 }

@@ -12,6 +12,8 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      CLASP_DEPLOYMENT_ID: ${{ secrets.CLASP_DEPLOYMENT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,7 +30,5 @@ jobs:
       - name: Push Apps Script source
         run: clasp push --force
       - name: Update configured Web App deployment
-        if: ${{ secrets.CLASP_DEPLOYMENT_ID != '' }}
-        env:
-          CLASP_DEPLOYMENT_ID: ${{ secrets.CLASP_DEPLOYMENT_ID }}
+        if: ${{ env.CLASP_DEPLOYMENT_ID != '' }}
         run: clasp deploy --deploymentId "$CLASP_DEPLOYMENT_ID" --description "Automated deployment from GitHub Actions"

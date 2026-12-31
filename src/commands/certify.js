@@ -44,12 +44,20 @@ function displayNameFor(interaction, userId) {
   if (typeof memberName === "string" && memberName.trim()) return memberName.trim();
 
   const user = resolved?.users?.[userId];
-  const preferredName = user?.global_name || user?.username;
-  return typeof preferredName === "string" ? preferredName.trim() : "";
+  for (const candidate of [user?.global_name, user?.username]) {
+    if (typeof candidate === "string" && candidate.trim()) return candidate.trim();
+  }
+  return "";
 }
 
 function ephemeralMessage(content) {
   return { type: 4, data: { content, flags: 64 } };
+}
+
+function jsonResponse(body) {
+  return new Response(JSON.stringify(body), {
+    headers: { "content-type": "application/json; charset=utf-8" },
+  });
 }
 
 export default {

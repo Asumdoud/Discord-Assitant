@@ -2,7 +2,7 @@ export async function postCertification(url, secret, certification) {
   const response = await fetch(url, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ secret, ...certification }),
+    body: JSON.stringify({ ...certification, secret }),
   });
   if (!response.ok) {
     throw new Error(`Apps Script request failed with status ${response.status}`);
